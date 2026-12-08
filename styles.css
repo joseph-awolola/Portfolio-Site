@@ -412,19 +412,23 @@ h1 {
 @keyframes hero-letter-assemble {
   0% {
     opacity: 0;
-    transform:
-      translate3d(var(--letter-x), var(--letter-y), 0)
-      rotate(var(--letter-rotation)) scale(var(--letter-scale));
+    translate: var(--letter-x) var(--letter-y);
+    rotate: var(--letter-rotation);
+    scale: var(--letter-scale);
     animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
   }
   68% {
     opacity: 0.7;
-    transform: translate3d(0, -4px, 0) rotate(3deg) scale(1.02);
+    translate: 0 -4px;
+    rotate: 3deg;
+    scale: 1.02;
     animation-timing-function: cubic-bezier(0.35, 0, 0.25, 1);
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 1;
   }
 }
 .lede {
