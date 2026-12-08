@@ -192,6 +192,30 @@
     off = cs.map(function () {
       return [0, 0];
     });
+  var headingBox = h.getBoundingClientRect(),
+    maxRadius = Math.sqrt(
+      Math.pow(headingBox.width / 2, 2) + Math.pow(headingBox.height / 2, 2),
+    );
+  cs.forEach(function (c) {
+    var rect = c.getBoundingClientRect(),
+      dx = rect.left + rect.width / 2 - (headingBox.left + headingBox.width / 2),
+      dy = rect.top + rect.height / 2 - (headingBox.top + headingBox.height / 2),
+      radius = Math.sqrt(dx * dx + dy * dy),
+      spread = 1.8 + (radius / maxRadius) * 1.2;
+    c.style.setProperty(
+      "--letter-x",
+      Math.round(dx * (spread - 1)) + "px",
+    );
+    c.style.setProperty(
+      "--letter-y",
+      Math.round(dy * (spread - 1)) + "px",
+    );
+    c.style.setProperty(
+      "--letter-rotation",
+      Math.round(Math.random() * 240 - 120) + "deg",
+    );
+    c.style.setProperty("--letter-scale", spread.toFixed(2));
+  });
   function half() {
     return glow.offsetWidth / 2;
   }
