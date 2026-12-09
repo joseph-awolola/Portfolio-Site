@@ -367,16 +367,19 @@
       ],
       s: [".NET", "C#", "Blazor"],
     },
-    dashboard: {
-      t: "Photography Studio Dashboard",
-      lead: "A studio management overview for appointments, services and booking availability.",
-      w: "The dashboard gives a photography studio a single view of its active services, upcoming appointments and weekly availability, with access to manage each area.",
+    recurpay: {
+      t: "RecurPay",
+      lead: "Recurring payments for small businesses, powered by Open Payments.",
+      w: "RecurPay lets business owners set monthly fees, while members approve a recurring spending limit once in their wallet. The platform then schedules charges, records payment outcomes and sends email notifications to both sides.",
       f: [
-        "Upcoming appointment overview",
-        "Studio services and pricing",
-        "Weekly booking availability",
+        "Member-approved recurring spending limits",
+        "Automatic monthly payments and scheduler",
+        "Clear SUCCESS and FAILED payment records",
+        "Owner and member payment dashboards",
+        "Email notifications for subscriptions and failures",
+        "Subscription cancellation",
       ],
-      s: [],
+      s: ["React", "Node.js", "Express", "Prisma", "SQLite", "Open Payments"],
     },
   };
   var pv = document.getElementById("pview"),
