@@ -169,9 +169,6 @@
   // hero letters
   var h = document.getElementById("h1"),
     hl = document.getElementById("hl"),
-    hero = document.querySelector(".hero"),
-    glow = document.getElementById("glow"),
-    gridbg = document.querySelector(".gridbg"),
     txt = h.textContent;
   h.setAttribute("aria-label", txt);
   h.textContent = "";
@@ -216,42 +213,6 @@
     );
     c.style.setProperty("--letter-scale", spread.toFixed(2));
   });
-  function half() {
-    return glow.offsetWidth / 2;
-  }
-  function positionGlow(x, y) {
-    var box = gridbg.getBoundingClientRect();
-    glow.style.transform =
-      "translate(" +
-      (x - box.left - half()) +
-      "px," +
-      (y - box.top - half()) +
-      "px)";
-  }
-  function rest() {
-    var hbox = h.getBoundingClientRect(),
-      box = gridbg.getBoundingClientRect();
-    glow.style.transform =
-      "translate(" +
-      (hbox.left + hbox.width / 2 - box.left - half()) +
-      "px," +
-      (hbox.top + hbox.height / 2 - box.top - half()) +
-      "px)";
-  }
-  var focusSelector = ".btn, .glance, .fx";
-  function hasFocusTarget(target) {
-    return target instanceof Element && target.closest(focusSelector);
-  }
-  function setGlowFocus(focused, x, y) {
-    glow.classList.toggle("is-focused", focused);
-    if (typeof x === "number" && typeof y === "number") {
-      positionGlow(x, y);
-    }
-  }
-  rest();
-  addEventListener("resize", rest);
-  if (document.fonts && document.fonts.ready)
-    document.fonts.ready.then(rest);
   function reset() {
     cs.forEach(function (c, i) {
       c.style.transform = "";
@@ -259,35 +220,6 @@
     });
   }
   if (!rm) {
-    addEventListener("pointermove", function (e) {
-      if (e.pointerType === "touch") return;
-      var box = gridbg.getBoundingClientRect();
-      if (
-        e.clientX < box.left ||
-        e.clientX > box.right ||
-        e.clientY < box.top ||
-        e.clientY > box.bottom
-      ) {
-        rest();
-        return;
-      }
-      positionGlow(e.clientX, e.clientY);
-    });
-    addEventListener("pointerout", function (e) {
-      if (!e.relatedTarget) {
-        setGlowFocus(false);
-        rest();
-      }
-    });
-    hero.addEventListener("pointerover", function (e) {
-      if (e.pointerType === "touch" || !hasFocusTarget(e.target)) return;
-      setGlowFocus(true, e.clientX, e.clientY);
-    });
-    hero.addEventListener("pointerout", function (e) {
-      if (e.pointerType === "touch" || !hasFocusTarget(e.target)) return;
-      var nextTarget = hasFocusTarget(e.relatedTarget);
-      setGlowFocus(!!nextTarget, e.clientX, e.clientY);
-    });
     hl.addEventListener("pointermove", function (e) {
       if (e.pointerType === "touch") {
         return;
